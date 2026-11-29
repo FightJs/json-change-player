@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把 JSON 变更编成可验证、可离线分享的章节。">
+  <title>JSON 变更讲解播放器</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><div class="frame mast"><a href="./" class="wordmark">JSON 变更讲解播放器</a><a href="https://github.com/FightJs/json-change-player">GitHub ↗</a></div></header>
+  <main class="frame">
+    <section class="intro">
+      <h1>逐章讲清 JSON 变更</h1>
+      <p>为 API 交接编排变更理由，逐步重放，并把校验通过的讲解分享为离线 HTML。</p>
+      <div class="actions"><button id="example">加载订单示例</button><a href="#editor">编排自己的变更</a></div>
+    </section>
+    <section class="workbench" aria-label="变更播放器">
+      <aside><h2>章节</h2><nav id="steps" aria-label="播放章节"></nav></aside>
+      <article class="play">
+        <div class="play-heading"><h2 id="step-title">订单 API 迁移</h2><div class="actions"><button id="prev" disabled>上一步</button><button id="next" disabled>下一步</button></div></div>
+        <p id="reason"></p><ul id="paths" aria-label="本章变更路径"></ul>
+        <div class="pair">
+          <div><h3>原始 JSON</h3><pre id="original" tabindex="0"></pre></div>
+          <div><h3>当前 JSON</h3><pre id="current" tabindex="0"></pre></div>
+        </div>
+        <div class="play-footer"><p id="status" role="status"></p><button id="download" class="primary" disabled>下载离线 HTML</button></div>
+      </article>
+    </section>
+    <section id="editor" class="editor">
+      <h2>编排变更</h2>
+      <p>粘贴原始和目标 JSON，再为每项变更选择章节。编辑和校验在当前浏览器中进行。</p>
+      <div class="pair">
+        <label>原始 JSON<textarea id="before" spellcheck="false" rows="8"></textarea></label>
+        <label>目标 JSON<textarea id="after" spellcheck="false" rows="8"></textarea></label>
+      </div>
+      <div class="actions"><button id="generate">生成变更</button><button id="add" disabled>添加章节</button><button id="verify" class="primary" disabled>校验并播放</button></div>
+      <p id="editor-status" role="status"></p>
+      <ol id="chapters"></ol><div id="assignments"></div>
+    </section>
+    <noscript>启用 JavaScript 后即可编排与播放。</noscript>
+  </main>
+</body>
+</html>

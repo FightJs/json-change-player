@@ -1,0 +1,69 @@
+/* Hallmark: editorial technical workbench */
+/* Two reading surfaces share a baseline, with an indigo chapter rail. */
+:root {
+  --paper: #faf9f5;
+  --surface: #fdfdff;
+  --ink: #22242e;
+  --muted: #52596a;
+  --line: #d7d9df;
+  --accent: #373589;
+  --selected: #efeffb;
+  --code: #f4f5f8;
+  --error: #9a2334;
+  --sans: system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+a { color: var(--accent); text-underline-offset: 4px; }
+.frame { width: min(1280px, calc(100% - 48px)); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); }
+.mast { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.wordmark { font-weight: 750; color: var(--ink); text-decoration: none; }
+.intro { padding: 40px 0 32px; }
+h1 { text-wrap: balance; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.15; letter-spacing: -.045em; margin: 0; overflow-wrap: break-word; min-width: 0; }
+h2 { font-size: 1.23rem; margin: 0; }
+h3 { font-size: .86rem; margin: 0 0 8px; color: var(--muted); }
+p { color: var(--muted); overflow-wrap: anywhere; }
+button, .button, select, textarea, input { font: inherit; }
+button, .button, select { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 5px; padding: 8px 12px; }
+button, .button { cursor: pointer; text-decoration: none; }
+button:hover:not(:disabled), .button:hover { border-color: var(--accent); }
+button:disabled { background: var(--code); color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.actions, .play-heading, .play-footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.play-heading, .play-footer { justify-content: space-between; }
+.workbench { display: grid; grid-template-columns: 230px minmax(0, 1fr); border: 1px solid var(--line); background: var(--surface); border-radius: 8px; }
+aside { padding: 20px 12px; border-right: 1px solid var(--line); }
+aside h2 { margin: 0 4px 12px; }
+nav { display: grid; gap: 8px; }
+nav button { width: 100%; text-align: left; border-color: transparent; overflow-wrap: anywhere; }
+nav [aria-current="step"] { background: var(--selected); color: var(--accent); border-color: var(--line); font-weight: 700; }
+.play { padding: 20px; min-width: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+pre, textarea { margin: 0; padding: 12px; background: var(--code); border: 1px solid var(--line); border-radius: 5px; color: var(--ink); font: .87rem/1.5 var(--mono); tab-size: 2; }
+pre { overflow: auto; height: 270px; }
+textarea { display: block; width: 100%; margin-top: 8px; resize: vertical; }
+#paths { display: flex; flex-wrap: wrap; padding: 0; list-style: none; gap: 8px; }
+#paths li { font: .82rem/1.4 var(--mono); background: var(--selected); color: var(--accent); padding: 4px 8px; max-width: 100%; overflow-wrap: anywhere; }
+.play-footer { margin-top: 12px; }
+.play-footer p { margin: 0; }
+.editor { margin: 36px 0 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+.editor .actions { margin-top: 12px; }
+#chapters { padding-left: 24px; }
+#chapters li { margin-block: 8px; }
+#chapters input { min-width: 0; flex: 1 1 220px; padding: 8px; border: 1px solid var(--line); border-radius: 5px; }
+#assignments label { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 8px 0; }
+code { font-family: var(--mono); overflow-wrap: anywhere; }
+[data-error="true"] { color: var(--error); }
+@media (max-width: 720px) {
+  .frame { width: calc(100% - 24px); }
+  .workbench, .pair { grid-template-columns: minmax(0, 1fr); }
+  aside { border-right: 0; border-bottom: 1px solid var(--line); }
+  .intro { padding-top: 24px; }
+  pre { height: 180px; }
+}
+
+button:active:not(:disabled) { box-shadow: inset 0 0 0 2px var(--line); }
